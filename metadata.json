@@ -1,0 +1,8 @@
+{
+  "name": "The Arby's Takeover",
+  "description": "Rod Wave's unauthorized parody music festival at Kong Studios featuring absurd VIP tiers, clearance merch, five mini-games, and a Web Audio baff checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
