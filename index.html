@@ -1,29 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Arby's Takeover — Rod Wave at Kong Studios</title>
-    <meta
-      name="description"
-      content="The Arby's Takeover (because Arby's is ASS). Hosted by Rod Wave inside Kong Studios without the consent of 2-D, Russel, or Noodle."
-    />
-    <meta property="og:title" content="The Arby's Takeover — Rod Wave at Kong Studios" />
-    <meta
-      property="og:description"
-      content="Unauthorized festival lineup, absurd VIP tiers, clearance merch, five playable mini-games, and a baff-sound checkout system."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#110F0E] text-[#F7F3EE] antialiased selection:bg-[#D92323] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARBY'S TAKEOVER — The Worst Lineup Ever Assembled</title>
+<meta name="description" content="One bun. Zero taste. An absolutely unhinged parody festival.">
+<style>
+:root{--red:#e51b23;--cream:#fff1d2;--ink:#17130f;--yellow:#ffd447;--pink:#ff74a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Impact,'Arial Narrow',system-ui,sans-serif}
+a{color:inherit}.ticker{overflow:hidden;white-space:nowrap;background:var(--yellow);border-block:4px solid var(--ink);font:900 14px/2.5 Arial,sans-serif;letter-spacing:.12em}.ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-100%)}}
+header{background:var(--red);color:white;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:5px solid var(--ink);font-family:Arial,sans-serif;font-weight:900;text-transform:uppercase}
+.logo{letter-spacing:.12em}.nav{display:flex;gap:22px;font-size:12px}.nav a{text-decoration:none}
+.hero{min-height:83vh;padding:8vh 7vw 7vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:radial-gradient(circle at 80% 45%,#ff8b3d 0 12%,transparent 12.5%),linear-gradient(135deg,#f7d9a5,#fff1d2 55%,#f3b8a5);position:relative;overflow:hidden}
+.kicker{font:900 13px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;background:var(--ink);color:var(--yellow);display:inline-block;padding:9px 12px;transform:rotate(-2deg)}
+h1{font-size:clamp(76px,13vw,190px);line-height:.78;letter-spacing:-.07em;text-transform:uppercase;margin:24px 0 20px;max-width:850px;text-shadow:7px 7px 0 var(--yellow),12px 12px 0 var(--red)}
+h1 em{font-style:normal;color:var(--red);display:block;-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--yellow)}
+.sub{font:900 clamp(17px,2vw,25px)/1.15 Arial,sans-serif;text-transform:uppercase;max-width:570px}
+.hero-art{position:relative;min-height:400px;display:grid;place-items:center}
+.ticket-shape{width:min(390px,80vw);aspect-ratio: .78;background:var(--yellow);border:6px solid var(--ink);box-shadow:18px 18px 0 var(--red);transform:rotate(7deg);padding:25px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.ticket-shape .big{font-size:clamp(45px,7vw,80px);line-height:.8;text-transform:uppercase}.ticket-shape .arbys{font:900 13px Arial,sans-serif;letter-spacing:.3em}.ticket-shape .fine{font:900 12px Arial,sans-serif;border-top:3px dashed var(--ink);padding-top:14px}
+.stamp{position:absolute;right:0;top:10%;background:var(--pink);border:4px solid var(--ink);padding:13px 18px;font-size:22px;transform:rotate(13deg);box-shadow:5px 5px var(--ink)}
+.cta{display:inline-block;background:var(--red);color:white;text-decoration:none;padding:16px 24px;border:3px solid var(--ink);box-shadow:6px 6px var(--ink);font:900 15px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-top:15px;cursor:pointer}
+.cta:hover{transform:translate(3px,3px);box-shadow:3px 3px var(--ink)}
+section{padding:85px 7vw}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:5px solid var(--ink);padding-bottom:15px;margin-bottom:30px}
+h2{font-size:clamp(42px,7vw,86px);line-height:.85;text-transform:uppercase;margin:0;letter-spacing:-.05em}.section-head p{font:800 12px Arial,sans-serif;text-transform:uppercase;max-width:210px;text-align:right}
+.lineup{background:var(--ink);color:var(--cream)}.lineup h2{color:var(--yellow)}.lineup .section-head{border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.act{min-height:145px;padding:18px;border:2px solid var(--cream);display:flex;flex-direction:column;justify-content:space-between;transition:.2s;position:relative;overflow:hidden}
+.act:hover{background:var(--red);transform:rotate(-1deg) scale(1.02)}
+.act small{font:800 10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--yellow)}
+.act strong{font-size:clamp(21px,2.5vw,32px);line-height:.9;text-transform:uppercase}
+.act.featured{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}.act.featured small{color:var(--red)}
+.warning{background:var(--pink);color:var(--ink);padding:55px 7vw;border-block:5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.warning h2{font-size:clamp(42px,6vw,72px)}.warning p{font:800 17px/1.45 Arial,sans-serif}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.info article{border:4px solid var(--ink);padding:22px;min-height:180px}.info h3{font-size:30px;margin:0 0 12px;text-transform:uppercase}.info p{font:700 14px/1.5 Arial,sans-serif}
+footer{background:var(--red);color:white;padding:45px 7vw;border-top:5px solid var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:end}footer strong{font-size:clamp(35px,6vw,70px);line-height:.8}footer small{font:700 11px/1.5 Arial,sans-serif;text-align:right;max-width:300px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:340px}.grid{grid-template-columns:repeat(2,1fr)}.warning{grid-template-columns:1fr}.info{grid-template-columns:1fr}.nav{gap:10px}.nav a{font-size:10px}}
+@media(max-width:440px){header{align-items:flex-start;flex-direction:column;gap:12px}.grid{grid-template-columns:1fr 1fr}.act{min-height:125px;padding:12px}.section-head{align-items:flex-start;flex-direction:column}.section-head p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>NO TASTE • NO REFUNDS • ONE VERY CONFUSED ROSTER • NO TASTE • NO REFUNDS • ONE VERY CONFUSED ROSTER • </span></div>
+<header><div class="logo">AT / ARBY'S TAKEOVER</div><nav class="nav"><a href="#lineup">Lineup</a><a href="#experience">The Experience</a><a href="#tickets">Tickets</a></nav></header>
+<main>
+<section class="hero">
+ <div><span class="kicker">A once-in-a-lifetime bad decision</span><h1>Arby's <em>Takeover</em></h1><p class="sub">Hosted by Rod Wave. Powered by questionable choices. Sponsored by absolutely nobody's taste buds.</p><a class="cta" href="#lineup">Meet the chaos ↓</a></div>
+ <div class="hero-art"><div class="ticket-shape"><div class="arbys">THE OFFICIAL UNOFFICIAL FESTIVAL</div><div class="big">One bun.<br>Zero taste.</div><div class="fine">LIVE MUSIC • POLITICAL THEATER • UNEXPLAINABLE VIBES<br>ADMIT ONE (EMOTIONALLY)</div></div><div class="stamp">100%<br>UNHINGED</div></div>
+</section>
+<div class="ticker"><span>ROD WAVE PRESENTS • THE LINEUP THAT SHOULD HAVE STAYED IN THE GROUP CHAT • ROD WAVE PRESENTS • </span></div>
+<section class="lineup" id="lineup">
+ <div class="section-head"><h2>The lineup<br>from elsewhere</h2><p>Genre is a social construct. So is this booking agent.</p></div>
+ <div class="grid">
+  <div class="act featured"><small>Host / Headliner</small><strong>Rod Wave</strong></div>
+  <div class="act"><small>International affairs</small><strong>Big Yahu<br>(Benjamin Netanyahu)</strong></div>
+  <div class="act"><small>Special appearance</small><strong>Erika Kirk</strong></div>
+  <div class="act"><small>Global vibes</small><strong>Trump</strong></div>
+  <div class="act"><small>Global vibes</small><strong>Putin</strong></div>
+  <div class="act"><small>History's guest list</small><strong>Stalin</strong></div>
+  <div class="act"><small>Cartoon-adjacent</small><strong>Murdoc Nicclas</strong></div>
+  <div class="act"><small>Inkopolis division</small><strong>Squid Sisters</strong></div>
+  <div class="act"><small>Inkopolis division</small><strong>Off the Hook</strong></div>
+  <div class="act"><small>Inkopolis division</small><strong>Deep Cut</strong></div>
+  <div class="act"><small>Unscheduled chaos</small><strong>Diddy</strong></div>
+  <div class="act"><small>Palm Beach division</small><strong>Palm Beach Pete</strong></div>
+  <div class="act"><small>Political commentary</small><strong>Hasan</strong></div>
+  <div class="act"><small>Damage control</small><strong>Ludwig</strong></div>
+  <div class="act"><small>Basement energy</small><strong>Asmongold</strong></div>
+  <div class="act"><small>Internet legend</small><strong>Plainrock 124</strong></div>
+  <div class="act"><small>Vice City guests</small><strong>Jason &amp; Lucia</strong></div>
+  <div class="act"><small>Genre collision</small><strong>bbno$</strong></div>
+  <div class="act"><small>Genre collision</small><strong>sombr</strong></div>
+  <div class="act"><small>Genre collision</small><strong>Tom MacDonald</strong></div>
+  <div class="act"><small>Genre collision</small><strong>Dax</strong></div>
+  <div class="act"><small>Special guest</small><strong>Matan Evan</strong></div>
+  <div class="act"><small>His plus-one</small><strong>Bill Clinton</strong></div>
+  <div class="act"><small>Rabbinical remix</small><strong>The Orthodox Reformed Rabbi</strong></div>
+ </div>
+</section>
+<section class="warning"><div><span class="kicker">Read the tiny print</span><h2>Not a real festival.<br>Probably for the best.</h2></div><p>Arby's Takeover is a fictional parody event. The names are part of an intentionally absurd imaginary bill; no performer, public figure, brand, or organization is represented as endorsing or appearing at a real event. Please do not show up to an Arby's expecting a mosh pit.</p></section>
+<section id="experience">
+ <div class="section-head"><h2>What to expect</h2><p>Come for the music. Stay because the exits are confusing.</p></div>
+ <div class="info">
+  <article><h3>01 / Sound</h3><p>From emotional rap to ink-based pop to whatever happens when the aux cord gets passed to a world leader.</p></article>
+  <article><h3>02 / Atmosphere</h3><p>A chaotic group chat brought to life. Loud graphics. Louder opinions. Questionable catering.</p></article>
+  <article><h3>03 / Food</h3><p>We were going to serve Arby's. Then we remembered the name of the festival. Bring snacks.</p></article>
+ </div>
+</section>
+<section id="tickets" style="background:var(--yellow);border-top:5px solid var(--ink)">
+ <div class="section-head"><h2>Tickets?</h2><p>There are no tickets. This is a website-shaped fever dream.</p></div>
+ <p class="sub">The only thing on sale is your attention span.</p>
+ <button class="cta" onclick="alert('Ticketing is fictional. Please keep your money and your dignity.')">Attempt to get tickets</button>
+</section>
+</main>
+<footer><strong>ARBY'S<br>TAKEOVER</strong><small>FICTIONAL PARODY FESTIVAL • NO AFFILIATION • NO REAL TICKETS • PLEASE EAT RESPONSIBLY (SOMEWHERE ELSE)</small></footer>
+</body>
 </html>
